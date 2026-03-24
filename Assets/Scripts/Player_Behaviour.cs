@@ -10,8 +10,11 @@ public class Player_Behaviour : MonoBehaviour
     private Vector3 Movement;
     private bool IsPlayerSprinting = false;
     private bool IsPlayerIdle = false;
+    private bool IsPlayerAirborne = false;
     [SerializeField] private float SprintPool = 100;
     [SerializeField] private float Jumppool = 100;
+    private Vector3 Jumping_StartingPosition;
+    private Vector3 Jumping_EndPosition;
 
     [SerializeField]
     private UI_Behaviour UIScript;
@@ -82,9 +85,42 @@ public class Player_Behaviour : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.Space) && Jumppool == 100f)
         {
-            RB.AddForce(Vector3.up * 4, ForceMode.Impulse);
-            Jumppool = 0;
-            UIScript.JumpBar_Update(Jumppool);
+            PlayerJumps();
+        }
+    }
+
+    private void PlayerJumps()
+    {
+        Jumping_StartingPosition = transform.position;
+        RB.AddForce(Vector3.up * 4f, ForceMode.Impulse);
+        IsPlayerAirborne = true;
+        Jumppool = 0;
+        UIScript.JumpBar_Update(Jumppool);
+    }
+
+    private void PlayerLands(Collision collision)
+    {
+        if (collision.gameObject.tag == "Wall_Rooftop")
+        {
+            Vector3 topPosition = collision.contacts[0].point;
+            topPosition.y += transform.localScale.y / 2;
+            transform.position = topPosition;
+
+            Vector3 forwardDir = transform.forward;
+            RB.linearVelocity = new Vector3(forwardDir.x, 0, forwardDir.z) * 2f;
+            IsPlayerAirborne = false;
+        }
+        else if (collision.gameObject.tag == "Ground")
+        {
+            IsPlayerAirborne = false;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(IsPlayerAirborne == true)
+        {
+            PlayerLands(collision);
         }
     }
 }
