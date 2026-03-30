@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MouseLook : MonoBehaviour
+public class Mouse_Behaviour : MonoBehaviour
 {
     public Transform playerBody;
 

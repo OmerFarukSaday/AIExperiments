@@ -2,48 +2,52 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MazeCell : MonoBehaviour
+public class MazeCell_Behaviour : MonoBehaviour
 {
     [SerializeField]
-    private GameObject _leftWall;
+    private GameObject LeftWall;
 
     [SerializeField]
-    private GameObject _rightWall;
+    private GameObject RightWall;
 
     [SerializeField]
-    private GameObject _frontWall;
+    private GameObject FrontWall;
 
     [SerializeField]
-    private GameObject _backWall;
+    private GameObject BackWall;
 
     [SerializeField]
-    private GameObject _unvisitedBlock;
+    private GameObject UnvisitedBlock;
+
+    [SerializeField]
+    public GameObject Waypoint_Spawnpoint;
 
     public bool IsVisited { get; private set; }
 
     public void Visit()
     {
         IsVisited = true;
-        _unvisitedBlock.SetActive(false);
+        UnvisitedBlock.SetActive(false);
+        Waypoint_Spawnpoint.SetActive(true);
     }
 
     public void ClearLeftWall()
     {
-        _leftWall.SetActive(false);
+        LeftWall.SetActive(false);
     }
 
     public void ClearRightWall()
     {
-        _rightWall.SetActive(false);
+        RightWall.SetActive(false);
     }
 
     public void ClearFrontWall()
     {
-        _frontWall.SetActive(false);
+        FrontWall.SetActive(false);
     }
 
     public void ClearBackWall()
     {
-        _backWall.SetActive(false);
+        BackWall.SetActive(false);
     }
 }
