@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5208485785033939634}
   - component: {fileID: 595435989581167117}
   - component: {fileID: 4549830863672666444}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: UnvisitedBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 7183570135704620950}
   - component: {fileID: 6567009177640843939}
   - component: {fileID: 5689407765039488580}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RightWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -258,7 +258,7 @@ GameObject:
   - component: {fileID: 1885894921462820154}
   - component: {fileID: 2261712876791599749}
   - component: {fileID: 6506147040206400112}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BottomWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +391,7 @@ GameObject:
   - component: {fileID: 7197422463159371562}
   - component: {fileID: 858985444092984668}
   - component: {fileID: 7434635875388446534}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: TopWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524,7 +524,7 @@ GameObject:
   - component: {fileID: 6717287038710987897}
   - component: {fileID: 2500685177902639622}
   - component: {fileID: 1193688757701858742}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: LeftWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -656,7 +656,7 @@ GameObject:
   - component: {fileID: 2034804403915137730}
   - component: {fileID: 3616032690172611367}
   - component: {fileID: 205239385985703964}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Waypoint/Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -744,7 +744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8897324343235573149}
   - component: {fileID: 5426800216635953169}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MazeCell
   m_TagString: Untagged
   m_Icon: {fileID: 0}

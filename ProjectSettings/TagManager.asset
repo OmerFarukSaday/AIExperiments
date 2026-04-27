@@ -6,14 +6,15 @@ TagManager:
   tags:
   - Wall_Rooftop
   - Ground
+  - Enemy
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Walls
   - Water
   - UI
-  - 
+  - Player
   - 
   - 
   - 

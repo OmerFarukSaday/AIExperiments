@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static UnityEngine.Rendering.DebugUI;
 
 public class Player_Behaviour : MonoBehaviour
@@ -13,6 +15,8 @@ public class Player_Behaviour : MonoBehaviour
 
     [SerializeField]
     private UI_Behaviour UIScript;
+
+    public event Action GameOver;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -71,6 +75,15 @@ public class Player_Behaviour : MonoBehaviour
         else
         {
             IsPlayerIdle = true;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Enemy")
+        {
+            GameOver?.Invoke();
+            SceneManager.LoadScene(0);
         }
     }
 }

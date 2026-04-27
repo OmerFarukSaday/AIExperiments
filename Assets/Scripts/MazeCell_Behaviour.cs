@@ -5,19 +5,19 @@ using UnityEngine;
 public class MazeCell_Behaviour : MonoBehaviour
 {
     [SerializeField]
-    private GameObject LeftWall;
+    public GameObject LeftWall;
 
     [SerializeField]
-    private GameObject RightWall;
+    public GameObject RightWall;
 
     [SerializeField]
-    private GameObject FrontWall;
+    public GameObject FrontWall;
 
     [SerializeField]
-    private GameObject BackWall;
+    public GameObject BackWall;
 
     [SerializeField]
-    private GameObject UnvisitedBlock;
+    public GameObject UnvisitedBlock;
 
     [SerializeField]
     public GameObject Waypoint_Spawnpoint;

@@ -14,7 +14,12 @@ public class SpawnManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        switch(Settings.Difficulty)
+        {
+            case Settings.Difficulties.Easy: EnemySpawnCooldown_Min = 100; EnemySpawnCooldown_Max = 200; break;
+            case Settings.Difficulties.Normal: EnemySpawnCooldown_Min = 75; EnemySpawnCooldown_Max = 175; break;
+            case Settings.Difficulties.Hard: EnemySpawnCooldown_Min = 50; EnemySpawnCooldown_Max = 150; break;
+        }
     }
 
     // Update is called once per frame
